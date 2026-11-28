@@ -238,7 +238,7 @@ void PlanetReport::save(cJSON* j) const {
     SAVE_NUM(j, problems_major);
     SAVE_NUM(j, problems_minor);
     SAVE_NUM(j, good_news);
-    SAVE_NUM(j, planet_governed);           // JK: Feature EF_GOVERNORS
+    SAVE_BOOL(j, planet_governed);           // JK: Feature EF_GOVERNORS
     SAVE_NUM(j, prod_inf);
     SAVE_NUM(j, prod_gli);
     SAVE_NUM(j, prod_art);
