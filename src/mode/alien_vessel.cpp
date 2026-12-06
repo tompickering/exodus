@@ -321,44 +321,34 @@ ExodusMode AlienVessel::update(float delta) {
                     COL_TEXT);
 
                 comm_timer = 0;
-                comm_line = 0;
+                // comm_line = 0;      //JK: Text Wrap update: Now unused
                 stage = AV_CommSpeech;
             }
             break;
         case AV_CommSpeech:
             {
+				//JK: Text Wrap update
                 comm_timer += delta;
                 int max_chars = comm_timer * SPEECH_CHARS_PER_SECOND;
-
-                char line[64];
-                line[0] = '\0';
-                snprintf(line, max_chars, "%s", comm_text[comm_line]);
-
+				int draw_chars = max_chars;
+				
+				if (draw_manager.clicked()) {
+					max_chars = (int) strlen(comm_text[0]);
+					draw_chars = -1;
+				}
+				
                 draw_manager.draw_text(
-                    comm_ids[comm_line],
-                    line,
+                    comm_ids[0],
+					Font::Default,
+					comm_text[0],
                     Justify::Left,
-                    20, 60 + 20*comm_line,
-                    COL_TEXT2);
+                    20,
+					60,
+                    COL_TEXT2,
+					380,
+					draw_chars);
 
-                if (strnlen(line, sizeof(line)) == strnlen(comm_text[comm_line], sizeof(line))) {
-                    comm_timer = 0;
-                    comm_line++;
-                }
-
-                if (draw_manager.clicked()) {
-                    for (int i = comm_line; i < MAX_COMM_LINES; ++i) {
-                        draw_manager.draw_text(
-                            comm_ids[i],
-                            comm_text[i],
-                            Justify::Left,
-                            20, 60 + 20*i,
-                            COL_TEXT2);
-                    }
-                    comm_line = MAX_COMM_LINES;
-                }
-
-                if (comm_line >= MAX_COMM_LINES) {
+				if (max_chars == strlen(comm_text[0])) {
                     stage = AV_Idle;
                     break;
                 }
@@ -471,14 +461,12 @@ void AlienVessel::set_comm_text() {
     for (int i = 0; i < MAX_COMM_LINES; ++i) {
         comm_text[i] = "";
     }
-
+	
+	// JK: Text Wrap update
     switch (type) {
         case VESSEL_NoID:
             // This isn't actually used, but left in from original for fun
-            comm_text[0] = "Mylord!";
-            comm_text[1] = "We have come to rob your Mega Credits";
-            comm_text[2] = "and borrow some of your pretty transport ships!";
-            comm_text[3] = "So prepare for a little fight!";
+            comm_text[0] = "Mylord![br]We have come to rob your Mega Credits and borrow some of your pretty transport ships! So prepare for a little fight!";
             break;
         case VESSEL_GuildPatrol:
             {
@@ -486,50 +474,31 @@ void AlienVessel::set_comm_text() {
 
                 if (FEATURE(EF_GUILD_PATROL_REPRIMAND)
                  && player && player->committed_any_infractions()) {
-                    comm_text[0] = "This is a Space Guild Patrol Flight.";
-                    comm_text[1] = "You are in violation of Space Guild";
-                    comm_text[2] = "law. Please report to the infobot";
-                    comm_text[3] = "in the Guild Headquarters.";
+                    comm_text[0] = "This is a Space Guild Patrol Flight.[br]You are in violation of Space Guild law. Please report to the infobot in the Guild Headquarters.";
                 } else {
-                    comm_text[0] = "This is a Space Guild Patrol Flight.";
-                    comm_text[1] = "Have a nice day, space fleet.";
+                    comm_text[0] = "This is a Space Guild Patrol Flight.[br]Have a nice day, space fleet.";
                 }
             }
             break;
         case VESSEL_Trading:
             // SUGGEST: Use player reference
-            comm_text[0] = "Mylord!";
-            comm_text[1] = "We are very sorry to disturb your flight.";
-            comm_text[2] = "You shall move on with our best wishes!";
+            comm_text[0] = "Mylord![br]We are very sorry to disturb your flight. You shall move on with our best wishes!";
             break;
         case VESSEL_TradingConvoy:
             comm_text[0] = "Our trading convoy would be glad if you let us pass.";
             break;
         case VESSEL_Travelling:
-            comm_text[0] = "Hello space fleet!";
-            comm_text[1] = "This is a private travelling shuttle of InterSpace Inc.";
-            comm_text[2] = "It is fully licensed and carries no prohibited cargo.";
-            comm_text[3] = "We would be glad if you allowed us to continue our flight.";
+            comm_text[0] = "Hello space fleet![br]This is a private travelling shuttle of InterSpace Inc. It is fully licensed and carries no prohibited cargo. We would be glad if you allowed us to continue our flight.";
             break;
         case VESSEL_Science:
-            comm_text[0] = "This is an independent scientific ship.";
-            comm_text[1] = "Please continue your flight; we will not interfere.";
+            comm_text[0] = "This is an independent scientific ship. Please continue your flight; we will not interfere.";
             break;
         case VESSEL_Mining:
             // SUGGEST: Use player reference
-            comm_text[0] = "What do you want, Mylord?";
-            comm_text[2] = "This mining vessel is on a registered flight.";
-            comm_text[3] = "I hope you do not complain if we move on.";
+            comm_text[0] = "What do you want, Mylord? This mining vessel is on a registered flight. I hope you do not complain if we move on.";
             break;
         case VESSEL_Religious:
-            comm_text[0] = "PRAISE THE ALMIGHTY!";
-            comm_text[2] = "There is a FORCE that has created this WONDERFUL";
-            comm_text[3] = "universe! It is our MISSION to serve this mighty";
-            comm_text[4] = "being! So we are missionaries with the task to convince";
-            comm_text[5] = "ALL LIVING CREATURES to BELIEVE in the Almighty!";
-            comm_text[7] = "SO HELP US! Be our fellow on the PATH OF GLORY,";
-            comm_text[8] = "be our friend and our ally on the WAY OF HAPPINESS!";
-            comm_text[9] = "Praise the Almighty!";
+            comm_text[0] = "PRAISE THE ALMIGHTY![br]There is a FORCE that has created this WONDERFUL universe! It is our MISSION to serve this mighty being! So we are missionaries with the task to convince ALL LIVING CREATURES to BELIEVE in the Almighty! SO HELP US! Be our fellow on the PATH OF GLORY, be our friend and our ally on the WAY OF HAPPINESS! Praise the Almighty!";
             break;
         case VESSEL_Unknown:
             break;
