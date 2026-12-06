@@ -18,6 +18,7 @@
 #define BUTTONVFX_TIME 0.3f
 
 #define TEXT_CURSOR_PERIOD 1.0f
+#define SPACING_DEFAULT 18          // JK: Text Wrap update
 
 using std::map;
 using std::vector;
@@ -214,6 +215,8 @@ class DrawManager {
         virtual void draw_text(SprID, const char*, Justify, int, int, RGB) = 0;
         virtual void draw_text(SprID, Font, const char*, Justify, int, int, RGB) = 0;
         virtual void draw_text(DrawTarget, const char*, Justify, int, int, RGB) = 0;
+        virtual void draw_text(SprID, Font, const char*, Justify, int, int, RGB, int, int) = 0; // JK: Text Wrap update
+        virtual void draw_text(SprID, Font, const char*, Justify, int, int, RGB, int, int, int) = 0; // JK: Text Wrap update
         virtual void draw_text(DrawTarget, const char*, Justify, int, int, RGB, RGB) = 0;
         virtual void draw_text(DrawTarget, Font, const char*, Justify, int, int, RGB) = 0;
         virtual void draw_text(DrawTarget, Font, const char*, Justify, int, int, RGB, RGB) = 0;
