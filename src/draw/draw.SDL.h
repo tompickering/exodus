@@ -68,6 +68,8 @@ class DrawManagerSDL : public DrawManager {
         virtual void draw_text(Font, const char*, Justify, int, int, RGB, RGB) override;
         virtual void draw_text(SprID, const char*, Justify, int, int, RGB) override;
         virtual void draw_text(SprID, Font, const char*, Justify, int, int, RGB) override;
+        virtual void draw_text(SprID, Font, const char*, Justify, int, int, RGB, int, int) override; // JK: Text Wrap update
+        virtual void draw_text(SprID, Font, const char*, Justify, int, int, RGB, int, int, int) override; // JK: Text Wrap update
         virtual void draw_text(DrawTarget, const char*, Justify, int, int, RGB) override;
         virtual void draw_text(DrawTarget, const char*, Justify, int, int, RGB, RGB) override;
         virtual void draw_text(DrawTarget, Font, const char*, Justify, int, int, RGB) override;
@@ -102,7 +104,7 @@ class DrawManagerSDL : public DrawManager {
         SDL_Surface *get_target(DrawTarget);
         void draw(DrawTarget, const char*, DrawArea*, SprID*);
         void draw(DrawTarget, const char*, DrawTransform, SprID*);
-        void draw_text(DrawTarget, SprID, Font, const char*, Justify, int, int, RGB*, RGB*);
+        void draw_text(DrawTarget, SprID, Font, const char*, Justify, int, int, RGB*, RGB*, int, int, int);
         void repair_dirty_area(SprID);
         void repair_dirty_area(SprID, int, int);
         DrawnSprite* update_dirty_area(SprID, DrawArea);
