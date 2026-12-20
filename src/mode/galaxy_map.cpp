@@ -5007,8 +5007,7 @@ ExodusMode GalaxyMap::month_pass_planet_update() {
                 bulletin_set_active_player_flag();
                 bulletin_write_planet_info(s, p);
                 bulletin_set_next_text("NUCLEAR MELTDOWN AT %s", tmp_caps(p->get_name()));
-                bulletin_set_next_text("");
-                bulletin_set_next_text("");
+				bulletin_set_next_text(""); // JK: Removed an empty line
                 bulletin_set_next_text("A badly protected plutonium reactor");
                 bulletin_set_next_text("has contaminated %s.", p->get_name());
                 ephstate.set_ephemeral_state(EPH_Destruction);
