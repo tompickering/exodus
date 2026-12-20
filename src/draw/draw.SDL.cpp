@@ -17,6 +17,7 @@
 #include "util/value.h"
 
 #define PROPORTIONAL_FADE 0
+#define TEXT_LEN_MAX 4096    //JK: Text Wrap update
 
 #ifdef CONTINUOUS_UPSCALING
 const float UPSCALE_X = (float)SCREEN_WIDTH  / (float)RES_X;
@@ -902,58 +903,71 @@ void DrawManagerSDL::draw(DrawTarget tgt, const char* spr_key, DrawArea* area, S
 }
 
 void DrawManagerSDL::draw_text(const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(DrawTarget::TGT_Primary, ID_NONE, Font::Default, text, jst, x, y, &rgb, nullptr);
+    draw_text(DrawTarget::TGT_Primary, ID_NONE, Font::Default, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(const char* text, Justify jst, int x, int y, RGB rgb, RGB bg_rgb) {
-    draw_text(DrawTarget::TGT_Primary, ID_NONE, Font::Default, text, jst, x, y, &rgb, &bg_rgb);
+    draw_text(DrawTarget::TGT_Primary, ID_NONE, Font::Default, text, jst, x, y, &rgb, &bg_rgb, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(Font font, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(DrawTarget::TGT_Primary, ID_NONE, font, text, jst, x, y, &rgb, nullptr);
+    draw_text(DrawTarget::TGT_Primary, ID_NONE, font, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(Font font, SprID id, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(DrawTarget::TGT_Primary, id, font, text, jst, x, y, &rgb, nullptr);
+    draw_text(DrawTarget::TGT_Primary, id, font, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(Font font, const char* text, Justify jst, int x, int y, RGB rgb, RGB bg_rgb) {
-    draw_text(DrawTarget::TGT_Primary, ID_NONE, font, text, jst, x, y, &rgb, &bg_rgb);
+    draw_text(DrawTarget::TGT_Primary, ID_NONE, font, text, jst, x, y, &rgb, &bg_rgb, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(SprID id, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(DrawTarget::TGT_Primary, id, Font::Default, text, jst, x, y, &rgb, nullptr);
+    draw_text(DrawTarget::TGT_Primary, id, Font::Default, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(SprID id, Font font, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(DrawTarget::TGT_Primary, id, font, text, jst, x, y, &rgb, nullptr);
+    draw_text(DrawTarget::TGT_Primary, id, font, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
+// JK: Text Wrap Update. New wrapper (1)
+void DrawManagerSDL::draw_text(SprID id, Font font, const char* text, Justify jst, int x, int y, RGB rgb, int max_width, int max_chars) {
+    draw_text(DrawTarget::TGT_Primary, id, font, text, jst, x, y, &rgb, nullptr, max_width, max_chars, 0);
+}
+
+// JK: Text Wrap Update. New wrapper (2)
+void DrawManagerSDL::draw_text(SprID id, Font font, const char* text, Justify jst, int x, int y, RGB rgb, int max_width, int max_chars, int line_spacing) {
+    draw_text(DrawTarget::TGT_Primary, id, font, text, jst, x, y, &rgb, nullptr, max_width, max_chars, line_spacing);
+}
+
+
 void DrawManagerSDL::draw_text(DrawTarget tgt, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(tgt, ID_NONE, Font::Default, text, jst, x, y, &rgb, nullptr);
+    draw_text(tgt, ID_NONE, Font::Default, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(DrawTarget tgt, const char* text, Justify jst, int x, int y, RGB rgb, RGB bg_rgb) {
-    draw_text(tgt, ID_NONE, Font::Default, text, jst, x, y, &rgb, &bg_rgb);
+    draw_text(tgt, ID_NONE, Font::Default, text, jst, x, y, &rgb, &bg_rgb, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(DrawTarget tgt, Font font, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(tgt, ID_NONE, font, text, jst, x, y, &rgb, nullptr);
+    draw_text(tgt, ID_NONE, font, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(DrawTarget tgt, Font font, const char* text, Justify jst, int x, int y, RGB rgb, RGB bg_rgb) {
-    draw_text(tgt, ID_NONE, font, text, jst, x, y, &rgb, &bg_rgb);
+    draw_text(tgt, ID_NONE, font, text, jst, x, y, &rgb, &bg_rgb, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(tgt, id, Font::Default, text, jst, x, y, &rgb, nullptr);
+    draw_text(tgt, id, Font::Default, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
 void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* text, Justify jst, int x, int y, RGB rgb) {
-    draw_text(tgt, id, font, text, jst, x, y, &rgb, nullptr);
+    draw_text(tgt, id, font, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
-void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* _text, Justify jst, int x, int y, RGB* rgb, RGB* bg_rgb) {
+// JK: Text Wrap Update
+// NOTE: Only markups ('[...]') should arrive here, no placeholders ('{...}'); these need to be resolved before.
+void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* _text, Justify jst, int x, int y, RGB* rgb, RGB* bg_rgb, int max_width, int max_chars, int line_spacing) {
     RGB adjustable_col = *rgb;
     adjust_selectable_text_col(id, adjustable_col);
 
@@ -964,32 +978,210 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
     const char* text = _text;
 
     if (font == Font::_3x5 || font == Font::RussoOne) {
-        text = tmp_caps(_text);
+        text = tmp_caps(_text);		// JK: Note: Potentially capitalizes tokens, but that's respected below
     }
 
-    if (bg_rgb) {
-        SDL_Color bg_colour = {bg_rgb->r, bg_rgb->g, bg_rgb->b};
-        msg_surf = TTF_RenderText_Shaded((TTF_Font*)font_data[font], text, colour, bg_colour);
-    } else {
-        msg_surf = TTF_RenderText_Blended((TTF_Font*)font_data[font], text, colour);
+    if (id && tgt_surf == surf) {	// JK: Moved up due to the do...while loop
+        repair_dirty_area(id);
     }
 
+    int len = (int) strlen(text);	// JK: Text length
+    int offset = 0;          		// JK: Offset of chars in text
+    int pos_y = y;           		// JK: Current y position
+
+    int longest_width = 0;   		// JK: Track widest rendered line (for the DrawArea)
+    int total_h = 0;         		// JK: Track total multi-line block height
     SDL_Rect msg_rect;
-    msg_rect.x = UPSCALE_X * x;
-    msg_rect.y = UPSCALE_Y * y;
+    int render_w = 0;
+    int render_h = 0;
+	char ntext[TEXT_LEN_MAX] = "";  // JK: Processed text to be printed    (Not so nice to always allocate every function call?)
 
-    int render_w, render_h;
-    TTF_SizeText((TTF_Font*)font_data[font], text, &render_w, &render_h);
-
-    if (jst != Justify::Left) {
-        msg_rect.x -= (jst == Justify::Right) ? render_w : render_w / 2;
+    if (line_spacing <= 0) {
+        line_spacing = SPACING_DEFAULT;
     }
+	
+	// JK: Text Wrap: Prepares text for printing by inserting breaks as '[br]'
+	//     Respects '[br]'s already included; takes into account potential further markups
+	//     (Skipped if no wrapping required.)
 
+	if (max_width <= 0) {
+		// No wrapping: Just pass on text.
+		strcpy(ntext, text);
+	} else {
+		int current_x = 0;							// Tracking the current horizontal pixel position
+		int max_px = (int)(max_width * UPSCALE_X);	// Position where to wrap
+
+		while (offset < len) {
+			// Handle manual [br]
+			if ((offset + 4 <= len) && (SDL_strncasecmp(text + offset, "[br]", 4) == 0)) {
+				strncat(ntext, "[br]", sizeof(ntext) - strlen(ntext) - 1);
+				current_x = 0;
+				offset += 4;
+				while ((offset < len) && (text[offset] == ' ')) {
+					offset++;
+				}
+				continue;
+			}
+			
+			// In order to call TTF_MeasureText as little as possible, it will be called once per word.
+			// For this, we scan a word at a time (up to next space or [br]), extracting clean chars
+			char raw_token[256] = "";		// Word and potential markup tags
+			char clean_token[256] = "";		// Only the word
+			int raw_i = 0;
+			int clean_i = 0;
+
+			// Include leading spaces if we aren't at the start of a line
+			while ((offset < len) && (text[offset] == ' ')) {
+				if ((current_x > 0) && (raw_i < 255)) {
+					raw_token[raw_i++] = ' ';
+					clean_token[clean_i++] = ' ';
+				}
+				offset++;
+			}
+
+			// Get characters and tags until next space or [br]
+			while ((offset < len) && (text[offset] != ' ') && (SDL_strncasecmp(text + offset, "[br]", 4) != 0)) {
+				if (text[offset] == '[') {
+					const char* close = strchr(text + offset, ']');
+					if (close != nullptr) {
+						int tag_len = (int)(close - (text + offset)) + 1;
+						if (raw_i + tag_len < 255) {
+							strncpy(raw_token + raw_i, text + offset, tag_len);
+							raw_i += tag_len;
+						}
+						offset += tag_len;
+						continue; // Copy tag to raw_token, skip clean_token
+					}
+				}
+				if (raw_i < 255) {
+					raw_token[raw_i++] = text[offset];
+					clean_token[clean_i++] = text[offset];
+				}
+				offset++;
+			}
+
+			// Measure just this word's clean text
+			int word_width = 0, fit = 0;
+			if (clean_i > 0 && max_px > 0) {
+				TTF_MeasureText((TTF_Font*)font_data[font], clean_token, 99999, &word_width, &fit);
+			}
+
+			// Wrap before this word if it exceeds max_width
+			if ((current_x > 0) && (current_x + word_width > max_px)) {
+				strcat(ntext, "[br]");
+				current_x = 0;
+				// Trim leading space on the newly wrapped line
+				int start_idx = 0;
+				while (raw_token[start_idx] == ' ') {
+					start_idx++;
+				}
+				strcat(ntext, raw_token + start_idx);
+				TTF_MeasureText((TTF_Font*)font_data[font], clean_token + start_idx, 99999, &word_width, &fit);
+			} else {
+				strcat(ntext, raw_token);
+			}
+
+			current_x += word_width;
+		}
+	}
+
+	
+	// JK: If max_chars provided, truncate wrapped text to max_chars visible characters
+	//     (To allow 'typewriter' effect text)
+	
+	if (max_chars >= 0) {
+		int visible_count = 0;
+		int i = 0;
+		
+		while ((ntext[i] != '\0') && (visible_count < max_chars)) {
+			// Skip tags so they don't count as visible characters and never get cut in half
+			if (ntext[i] == '[') {
+				const char* close = strchr(ntext + i, ']');
+				if (close != nullptr) {
+					i += (int)(close - (ntext + i)) + 1;
+				} else {
+					// No ']' found: treat as normal character
+					visible_count++;
+					i++;
+				}
+			} else {
+				visible_count++;
+				i++;
+			}
+		}
+		
+		ntext[i] = '\0';
+	}
+
+	
+	// JK: Print text, interpreting markups (only [br] for now)
+	
+	int nlen = (int) strlen(ntext);
+	int print_until = 0;
+
+	offset = 0;
+	do {
+		int chars_in_line = 0;
+		bool line_printed = false;
+		
+		do {
+			int char_to_check = offset + chars_in_line;
+
+			// Check for [br]
+			if (char_to_check + 4 <= nlen && SDL_strncasecmp(ntext + char_to_check, "[br]", 4) == 0) {
+				// Print line until [br]
+				print_until = offset;
+				offset += chars_in_line + 4;
+				line_printed = true;
+			}
+
+			if (char_to_check == nlen) {
+				// Print remaining line
+				print_until = offset;
+				offset = nlen;
+				line_printed = true;
+			}
+			
+			if (line_printed) {
+				char line[512];
+				int copy_len = min(chars_in_line, (int)sizeof(line) - 1); // Cut if out of bounds (unlikely to happen)
+				strncpy(line, ntext + print_until, copy_len);
+				line[copy_len] = '\0';
+
+				if (bg_rgb) {
+					SDL_Color bg_colour = {bg_rgb->r, bg_rgb->g, bg_rgb->b};
+					msg_surf = TTF_RenderText_Shaded((TTF_Font*)font_data[font], line, colour, bg_colour);
+				} else {
+					msg_surf = TTF_RenderText_Blended((TTF_Font*)font_data[font], line, colour);
+				}
+				msg_rect.x = UPSCALE_X * x;
+				msg_rect.y = UPSCALE_Y * pos_y;
+				TTF_SizeText((TTF_Font*)font_data[font], line, &render_w, &render_h);
+				if (jst != Justify::Left) {
+					msg_rect.x -= (jst == Justify::Right) ? render_w : render_w / 2;
+				}
+				SDL_BlitSurface(msg_surf, nullptr, tgt_surf, &msg_rect);
+				SDL_FreeSurface(msg_surf);
+				longest_width = max(longest_width, render_w);
+				total_h = (msg_rect.y + render_h) - (int)(UPSCALE_Y * y); // Update total block height
+				pos_y += line_spacing;
+			}
+			
+			if (!line_printed)
+				chars_in_line ++ ;
+			
+		} while (!line_printed);
+		
+	} while (offset < nlen);
+	
+	
+	// Cursor
+	
     if (text_cursor_enabled()) {
         if (id == text_cursor_text_id) {
             bool draw_text_cursor = text_cursor_cycle < (TEXT_CURSOR_PERIOD/2.f);
 
-            int len = strlen(_text);
+            int len = (int) strlen(_text);
             int len_changed = len != text_cursor_text_len;
             text_cursor_text_len = len;
 
@@ -1004,15 +1196,18 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
         }
     }
 
+	
+	// Draw
+	
     if (id) {
         DrawArea area;
-        area.x = msg_rect.x;
-        area.y = msg_rect.y;
-        area.w = render_w;
-        area.h = render_h;
-        if (tgt_surf == surf) {
-            repair_dirty_area(id);
+        area.x = UPSCALE_X * x;
+        if (jst != Justify::Left) {
+            area.x -= (jst == Justify::Right) ? longest_width : longest_width / 2;
         }
+        area.y = UPSCALE_Y * y; // Set dirty area top Y
+        area.w = longest_width;
+        area.h = total_h;
         DrawnSprite *drawn_info = update_dirty_area(id, area);
         if (!drawn_info) {
             L.fatal("Could not attain draw info for text %s", text);
@@ -1021,10 +1216,6 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
         // FIXME: We don't store the text info here, so we can't use this to repair later
         // It would look something like strncpy(drawn_info->text, MAX, text)
     }
-
-    SDL_BlitSurface(msg_surf, nullptr, tgt_surf, &msg_rect);
-
-    SDL_FreeSurface(msg_surf);
 
     // FIXME: If we want to be able to move sprites below other sprites,
     // we need an equivalent of repair_dirty_area() to carry out draws
