@@ -319,14 +319,14 @@ void GalaxyDrawer::draw_mouseover_star_name() {
             draw_manager.draw_text(
                 star_name_sh_id,
                 Font::RussoOne,
-                tmp_caps(ft_name),
+                ft_name,                   // JK: Feature Localiser: Caps must/will happen inside draw_text with font choice
                 Justify::Centre,
                 x + off_shadow, y - 28 + off_shadow,
                 col_shadow);
             draw_manager.draw_text(
                 star_name_id,
                 Font::RussoOne,
-                tmp_caps(ft_name),
+				ft_name,                   // JK: Feature Localiser: Caps must/will happen inside draw_text with font choice
                 Justify::Centre,
                 x, y - 28,
                 COL_TEXT2);
