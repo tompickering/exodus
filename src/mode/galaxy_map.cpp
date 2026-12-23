@@ -5130,12 +5130,14 @@ ExodusMode GalaxyMap::month_pass_planet_update() {
 
     if (mp_state.mpp_stage == MPP_Income) {
         if (owner) {
+			
+			bool governor_interfered = false;
             
             if((p->is_governed()) && (owner->is_human())) {   // JK: Feature EF_GOVERNORS
                 // Governor must step in right before the income is processed
                 // in order to have the chance to adjust the income.
                 report.register_planet_governed();
-                governor_planet_update(p);
+                governor_interfered = governor_planet_update(p);
             }
  
             int income_net = p->get_net_income();
@@ -5160,7 +5162,11 @@ ExodusMode GalaxyMap::month_pass_planet_update() {
             }
 
             int spent_on_science = income_net - income_orig;
-            owner->attempt_spend_force(spent_on_science, MC_ScienceFunding);
+			
+			// JK: Exclude this planet from science tax if governor spent money this turn. Otherwise might go into negative.
+			if(!governor_interfered) {
+				owner->attempt_spend_force(spent_on_science, MC_ScienceFunding);
+			}
         }
         next_mpp_stage();
     }
@@ -5773,8 +5779,7 @@ void GalaxyMap::discover_species_bulletin(Planet* p) {
     }
 }
 
-void GalaxyMap::governor_planet_update(Planet* p) {     // JK: Feature EF_GOVERNORS
-    
+bool GalaxyMap::governor_planet_update(Planet* p) {     // JK: Feature EF_GOVERNORS
     bool governor_interfered = p->governor_update();
     
     if (p->get_n_cities() < 3) {
@@ -5787,6 +5792,7 @@ void GalaxyMap::governor_planet_update(Planet* p) {     // JK: Feature EF_GOVERN
         }
     }
 
+	return(governor_interfered);
 }
     
 void GalaxyMap::ai_planet_update(Planet* p) {

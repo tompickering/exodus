@@ -212,7 +212,7 @@ class GalaxyMap : ModeBase, GalaxyDrawer, PanelDrawer, CommPanelDrawer, Bulletin
         void next_mpai_stage();
         void next_mpp_stage();
         void ai_planet_update(Planet*);
-        void governor_planet_update(Planet* p);     // JK: Feature EF_GOVERNORS
+        bool governor_planet_update(Planet* p);     // JK: Feature EF_GOVERNORS
 
         PlanetReport report;
         void reset_planet_report();
