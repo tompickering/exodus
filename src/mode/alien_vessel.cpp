@@ -4,6 +4,8 @@
 
 #include "assetpaths.h"
 
+#include "util/str.h" // JK: Feature Localiser
+
 #define SPEECH_CHARS_PER_SECOND 20.f
 
 enum ID {
@@ -462,11 +464,11 @@ void AlienVessel::set_comm_text() {
         comm_text[i] = "";
     }
 	
-	// JK: Text Wrap update
+	// JK: Text Wrap update and Feature Localiser
     switch (type) {
         case VESSEL_NoID:
             // This isn't actually used, but left in from original for fun
-            comm_text[0] = "Mylord![br]We have come to rob your Mega Credits and borrow some of your pretty transport ships! So prepare for a little fight!";
+            comm_text[0] = loc_text.get(LocKey::comm_vessel_noid);
             break;
         case VESSEL_GuildPatrol:
             {
@@ -474,31 +476,31 @@ void AlienVessel::set_comm_text() {
 
                 if (FEATURE(EF_GUILD_PATROL_REPRIMAND)
                  && player && player->committed_any_infractions()) {
-                    comm_text[0] = "This is a Space Guild Patrol Flight.[br]You are in violation of Space Guild law. Please report to the infobot in the Guild Headquarters.";
+					comm_text[0] = loc_text.get(LocKey::comm_vessel_guildpatrol_violation);
                 } else {
-                    comm_text[0] = "This is a Space Guild Patrol Flight.[br]Have a nice day, space fleet.";
+					comm_text[0] = loc_text.get(LocKey::comm_vessel_guildpatrol_clean);
                 }
             }
             break;
         case VESSEL_Trading:
             // SUGGEST: Use player reference
-            comm_text[0] = "Mylord![br]We are very sorry to disturb your flight. You shall move on with our best wishes!";
+			comm_text[0] = loc_text.get(LocKey::comm_vessel_trading);
             break;
         case VESSEL_TradingConvoy:
-            comm_text[0] = "Our trading convoy would be glad if you let us pass.";
+			comm_text[0] = loc_text.get(LocKey::comm_vessel_tradingconvoy);
             break;
         case VESSEL_Travelling:
-            comm_text[0] = "Hello space fleet![br]This is a private travelling shuttle of InterSpace Inc. It is fully licensed and carries no prohibited cargo. We would be glad if you allowed us to continue our flight.";
+			comm_text[0] = loc_text.get(LocKey::comm_vessel_travelling);
             break;
         case VESSEL_Science:
-            comm_text[0] = "This is an independent scientific ship. Please continue your flight; we will not interfere.";
+			comm_text[0] = loc_text.get(LocKey::comm_vessel_science);
             break;
         case VESSEL_Mining:
             // SUGGEST: Use player reference
-            comm_text[0] = "What do you want, Mylord? This mining vessel is on a registered flight. I hope you do not complain if we move on.";
+			comm_text[0] = loc_text.get(LocKey::comm_vessel_mining);
             break;
         case VESSEL_Religious:
-            comm_text[0] = "PRAISE THE ALMIGHTY![br]There is a FORCE that has created this WONDERFUL universe! It is our MISSION to serve this mighty being! So we are missionaries with the task to convince ALL LIVING CREATURES to BELIEVE in the Almighty! SO HELP US! Be our fellow on the PATH OF GLORY, be our friend and our ally on the WAY OF HAPPINESS! Praise the Almighty!";
+			comm_text[0] = loc_text.get(LocKey::comm_vessel_religious);
             break;
         case VESSEL_Unknown:
             break;

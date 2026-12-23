@@ -683,14 +683,14 @@ ExodusMode Menu::update(float delta) {
 
                 draw_manager.fill(
                     FILL_3D_In,
-                    {264-BORDER, 234-BORDER, 232+2*BORDER, 28+2*BORDER},
+                    {264-BORDER, 234-BORDER, 112+2*BORDER, 28+2*BORDER}, // JK: Feature Localiser: Adjusted to fit text length
                     COL_BORDERS);
-                draw_manager.fill({264, 234, 232, 28}, {0, 0, 0});
+                draw_manager.fill({264, 234, 112, 28}, {0, 0, 0});       // JK: Feature Localiser: Adjusted to fit text length
 
                 draw_manager.draw_text(
                         "Name:",
                         Justify::Right,
-                        255, 238,
+                        346, 202,                                        // JK: Feature Localiser: Adjusted to keep centered
                         COL_TEXT2);
 
                 draw_manager.save_background();
@@ -704,9 +704,9 @@ ExodusMode Menu::update(float delta) {
                 input_manager.backspace();
                 draw_manager.fill(
                     FILL_3D_In,
-                    {264-BORDER, 234-BORDER, 232+2*BORDER, 28+2*BORDER},
+                    {264-BORDER, 234-BORDER, 112+2*BORDER, 28+2*BORDER}, // JK: Feature Localiser: Adjusted to fit text length
                     COL_BORDERS);
-                draw_manager.fill({264, 234, 232, 28}, {0, 0, 0});
+                draw_manager.fill({264, 234, 112, 28}, {0, 0, 0});       // JK: Feature Localiser: Adjusted to fit text length
             }
 
             {
@@ -803,9 +803,9 @@ ExodusMode Menu::update(float delta) {
 
                 draw_manager.fill(
                     FILL_3D_In,
-                    {264-BORDER, 134-BORDER, 232+2*BORDER, 28+2*BORDER},
+                    {264-BORDER, 134-BORDER, 112+2*BORDER, 28+2*BORDER},  // JK: Feature Localiser: Adjusted to fit text length
                     COL_BORDERS);
-                draw_manager.fill({264, 134, 232, 28}, {0, 0, 0});
+                draw_manager.fill({264, 134, 112, 28}, {0, 0, 0});        // JK: Feature Localiser: Adjusted to fit text length
 
                 draw_manager.draw_text(
                         "Title:",
@@ -825,9 +825,9 @@ ExodusMode Menu::update(float delta) {
                 input_manager.backspace();
                 draw_manager.fill(
                     FILL_3D_In,
-                    {264-BORDER, 134-BORDER, 232+2*BORDER, 28+2*BORDER},
+                    {264-BORDER, 134-BORDER, 112+2*BORDER, 28+2*BORDER},  // JK: Feature Localiser: Adjusted to fit text length
                     COL_BORDERS);
-                draw_manager.fill({264, 134, 232, 28}, {0, 0, 0});
+                draw_manager.fill({264, 134, 112, 28}, {0, 0, 0});        // JK: Feature Localiser: Adjusted to fit text lengthname
             }
 
             {
@@ -861,9 +861,9 @@ ExodusMode Menu::update(float delta) {
 
                 draw_manager.fill(
                     FILL_3D_In,
-                    {264-BORDER, 234-BORDER, 232+2*BORDER, 28+2*BORDER},
+                    {264-BORDER, 234-BORDER, 112+2*BORDER, 28+2*BORDER},  // JK: Feature Localiser: Adjusted to fit text length
                     COL_BORDERS);
-                draw_manager.fill({264, 234, 232, 28}, {0, 0, 0});
+                draw_manager.fill({264, 234, 112, 28}, {0, 0, 0});        // JK: Feature Localiser: Adjusted to fit text length
 
                 draw_manager.draw_text(
                         "Reference:",
@@ -883,9 +883,9 @@ ExodusMode Menu::update(float delta) {
                 input_manager.backspace();
                 draw_manager.fill(
                     FILL_3D_In,
-                    {264-BORDER, 234-BORDER, 232+2*BORDER, 28+2*BORDER},
+                    {264-BORDER, 234-BORDER, 112+2*BORDER, 28+2*BORDER},  // JK: Feature Localiser: Adjusted to fit text length
                     COL_BORDERS);
-                draw_manager.fill({264, 234, 232, 28}, {0, 0, 0});
+                draw_manager.fill({264, 234, 112, 28}, {0, 0, 0});        // JK: Feature Localiser: Adjusted to fit text length
             }
 
             {

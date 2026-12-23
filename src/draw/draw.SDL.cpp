@@ -17,7 +17,7 @@
 #include "util/value.h"
 
 #define PROPORTIONAL_FADE 0
-#define TEXT_LEN_MAX 4096    //JK: Text Wrap update
+//#define TEXT_LEN_MAX 4096    //JK: Text Wrap update - moved to str.h
 
 #ifdef CONTINUOUS_UPSCALING
 const float UPSCALE_X = (float)SCREEN_WIDTH  / (float)RES_X;
@@ -965,7 +965,7 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
     draw_text(tgt, id, font, text, jst, x, y, &rgb, nullptr, 0, -1, 0); // JK: Text Wrap Update
 }
 
-// JK: Text Wrap Update
+// JK: Text Wrap Update; Feature Localiser Update
 // NOTE: Only markups ('[...]') should arrive here, no placeholders ('{...}'); these need to be resolved before.
 void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* _text, Justify jst, int x, int y, RGB* rgb, RGB* bg_rgb, int max_width, int max_chars, int line_spacing) {
     RGB adjustable_col = *rgb;
@@ -975,10 +975,10 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
     SDL_Surface *msg_surf;
     SDL_Surface *tgt_surf = get_target(tgt);
 
-    const char* text = _text;
+    const char* text = ensure_utf8(_text); // JK: Feature Localiser, for legacy savegames. Can later revert to const char* text = _text;
 
     if (font == Font::_3x5 || font == Font::RussoOne) {
-        text = tmp_caps(_text);		// JK: Note: Potentially capitalizes tokens, but that's respected below
+        text = tmp_caps(text);		// JK: Note: Potentially capitalizes tokens, but that's respected below
     }
 
     if (id && tgt_surf == surf) {	// JK: Moved up due to the do...while loop
@@ -1023,7 +1023,7 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
 				continue;
 			}
 			
-			// In order to call TTF_MeasureText as little as possible, it will be called once per word.
+			// In order to call TTF_MeasureUTF8 as little as possible, it will be called once per word.
 			// For this, we scan a word at a time (up to next space or [br]), extracting clean chars
 			char raw_token[256] = "";		// Word and potential markup tags
 			char clean_token[256] = "";		// Only the word
@@ -1063,7 +1063,7 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
 			// Measure just this word's clean text
 			int word_width = 0, fit = 0;
 			if (clean_i > 0 && max_px > 0) {
-				TTF_MeasureText((TTF_Font*)font_data[font], clean_token, 99999, &word_width, &fit);
+				TTF_MeasureUTF8((TTF_Font*)font_data[font], clean_token, 99999, &word_width, &fit);
 			}
 
 			// Wrap before this word if it exceeds max_width
@@ -1076,7 +1076,7 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
 					start_idx++;
 				}
 				strcat(ntext, raw_token + start_idx);
-				TTF_MeasureText((TTF_Font*)font_data[font], clean_token + start_idx, 99999, &word_width, &fit);
+				TTF_MeasureUTF8((TTF_Font*)font_data[font], clean_token + start_idx, 99999, &word_width, &fit);
 			} else {
 				strcat(ntext, raw_token);
 			}
@@ -1107,6 +1107,10 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
 			} else {
 				visible_count++;
 				i++;
+				// Skip UTF-8 continuation bytes to avoid splitting a character
+				while ((ntext[i] & 0xC0) == 0x80) {
+					i++;
+				}
 			}
 		}
 		
@@ -1150,13 +1154,13 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
 
 				if (bg_rgb) {
 					SDL_Color bg_colour = {bg_rgb->r, bg_rgb->g, bg_rgb->b};
-					msg_surf = TTF_RenderText_Shaded((TTF_Font*)font_data[font], line, colour, bg_colour);
+					msg_surf = TTF_RenderUTF8_Shaded((TTF_Font*)font_data[font], line, colour, bg_colour);
 				} else {
-					msg_surf = TTF_RenderText_Blended((TTF_Font*)font_data[font], line, colour);
+					msg_surf = TTF_RenderUTF8_Blended((TTF_Font*)font_data[font], line, colour);
 				}
 				msg_rect.x = UPSCALE_X * x;
 				msg_rect.y = UPSCALE_Y * pos_y;
-				TTF_SizeText((TTF_Font*)font_data[font], line, &render_w, &render_h);
+				TTF_SizeUTF8((TTF_Font*)font_data[font], line, &render_w, &render_h);
 				if (jst != Justify::Left) {
 					msg_rect.x -= (jst == Justify::Right) ? render_w : render_w / 2;
 				}
@@ -1181,7 +1185,6 @@ void DrawManagerSDL::draw_text(DrawTarget tgt, SprID id, Font font, const char* 
         if (id == text_cursor_text_id) {
             bool draw_text_cursor = text_cursor_cycle < (TEXT_CURSOR_PERIOD/2.f);
 
-            int len = (int) strlen(_text);
             int len_changed = len != text_cursor_text_len;
             text_cursor_text_len = len;
 
@@ -1442,15 +1445,13 @@ void DrawManagerSDL::cancel_transitions() {
     fade_stages = 0;
 }
 
+// JK: Feature Localiser: Now returns how many chars can be rendered instead of how many can't.
 int DrawManagerSDL::calc_text_overfill(int width, Font font, const char* text) {
     int extent = 0;
     int can_be_rendered = 0;
 
-    TTF_MeasureText((TTF_Font*)font_data[font], text, width, &extent, &can_be_rendered);
-
-    int chars = strlen(text);
-
-    return max((chars - can_be_rendered), 0);
+    TTF_MeasureUTF8((TTF_Font*)font_data[font], text, width, &extent, &can_be_rendered);
+	return (can_be_rendered);
 }
 
 void DrawManagerSDL::draw_flag_vfx() {
