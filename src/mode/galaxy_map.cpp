@@ -437,7 +437,7 @@ ExodusMode GalaxyMap::update(float delta) {
                     if ((exostate().get_orig_month() > 5 && onein(r)) || (player->nopirates > 5)) {
                         // Alien encounter
                         L.info("ALIEN ENCOUNTER");
-                        loc->pirates = 0;
+						player->nopirates = 0; // JK: Must be reset here, or encounters won't stop ever again
                         return ExodusMode::MODE_AlienVessel;
                     } else {
                         player->nopirates++;
