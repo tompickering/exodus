@@ -108,7 +108,7 @@ void PanelDrawer::update_panel_info_player(DrawTarget tgt, Player* player) {
 
     snprintf(month_string, 5, "%u", exostate().get_month());
     if (player) {
-        snprintf(mc_string, 7, "%u", player->get_mc());
+        snprintf(mc_string, 7, "%i", player->get_mc());
         snprintf(planets_string, 4, "%d", exostate().get_n_planets(player));
     } else {
         strcpy(mc_string, "");
