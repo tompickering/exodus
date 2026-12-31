@@ -8,7 +8,7 @@
 //JK: Feature EF_CITY_RACES: Include for Race enum:
 #include "player.h"
 
-#define PLANET_MAX_NAME 12
+#define PLANET_MAX_NAME 128 // JK: Feature Localiser: Needs enough space for UTF-8 chars.
 #define PLANET_BLOCKS_SM 12
 #define PLANET_BLOCKS_MD 14
 #define PLANET_BLOCKS_LG 16

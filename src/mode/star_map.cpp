@@ -16,7 +16,7 @@ const int FLEET_PANEL_H = 308;
 const int FLEET_PANEL_X = RES_X/2 - FLEET_PANEL_W/2;
 const int FLEET_PANEL_Y = RES_Y/2 - FLEET_PANEL_H/2 - 40;
 
-const int RENAME_W = 120;
+const int RENAME_W = 112; // JK: Feature Localiser: Visual adjustment to fit text length
 const int RENAME_H = 20;
 
 enum ID {

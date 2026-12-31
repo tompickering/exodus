@@ -1,7 +1,7 @@
 #ifndef GUARD_INPUT_H
 #define GUARD_INPUT_H
 
-#define INPUT_MAX_TEXT 20
+#define INPUT_MAX_TEXT 64 // JK: Feature Localiser: Account for more characters due to UTF-8 content
 
 #include "shared.h"
 

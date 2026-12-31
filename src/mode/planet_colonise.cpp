@@ -88,7 +88,7 @@ void PlanetColonise::exit() {
 
 ExodusMode PlanetColonise::update(float dt) {
     size_t n_chars = 1 + max((time - TEXT_START_DELAY) * CHARS_PER_SECOND, 0);
-    char text[40];
+    char text[256]; // JK: Feature Localiser: Allow more space
 
     if (draw_manager.clicked()) {
         return ExodusMode::MODE_PlanetMap;

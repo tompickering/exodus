@@ -114,9 +114,22 @@ const char* InputManager::get_input_text(int max_len) {
     return (const char*) text;
 }
 
+// JK: Feature Localiser: adapted for UTF-8
 void InputManager::input_text_overfill(int overfill) {
-    int len = strnlen(text, INPUT_MAX_TEXT);
-    text[len - overfill] = '\0';
+	size_t count = 0;
+	unsigned char *p = (unsigned char *)text;
+
+	while (*p != '\0') {
+		// Check if byte is not a UTF-8 continuation byte
+		if ((*p & 0xC0) != 0x80) {
+			if (count == overfill) {
+				*p = '\0';
+				return;
+			}
+			count++;
+		}
+		p++;
+	}
 }
 
 void InputManager::set_input_text(const char* text_to_set) {
@@ -124,6 +137,7 @@ void InputManager::set_input_text(const char* text_to_set) {
     strncpy(text, text_to_set, INPUT_MAX_TEXT);
 }
 
+// JK: Feature Localiser: Removed catching Latin-1 chars for ASCII as it's now a UTF-8 string
 void InputManager::append_input_text(const char* text_to_append) {
     text[INPUT_MAX_TEXT] = '\0';
 
@@ -143,39 +157,19 @@ void InputManager::append_input_text(const char* text_to_append) {
     }
 
     strncat(text, text_to_append, bytes_to_append);
-
-    int len_new = strnlen(text, INPUT_MAX_TEXT);
-
-    /*
-     * FIXME: This only assesses the most recent byte.
-     *        As it stands this is the only way in which input
-     *        arrives, but this should really be fixed.
-     */
-
-    if (len_new >= 2) {
-        //JK: Check for UTF-8 two-byte identifier and, if found, remove and
-        //shift (+64) the following char into corresponding Latin characters of extended ASCII
-        //N.B. Check exactly for signed char -61 ('Atilde') or we'll undo shifted chars in the next pass
-        char next_to_last_char = text[len_new - 2];
-        if (next_to_last_char==-61) {
-            char last_char = text[len_new - 1];
-            char replacement_char = ' ';
-            if (last_char < -64) replacement_char = last_char+64;
-            unsigned long sl = strlen(text);
-            text[sl - 2] = replacement_char;
-            text[sl - 1] = '\0';
-        }
-    }
 }
 
+// JK: Feature Localise: Make UTF-8 compliant (simple variant, grapheme clusters will be split but that's OK)
 void InputManager::backspace() {
-    int i = 0;
-    for (; i < INPUT_MAX_TEXT; ++i) {
-        if (text[i] == '\0')
-            break;
-    }
+	int len = strlen(text);
+	if (len == 0) return;
 
-    if (i > 0) text[i-1] = '\0';
+	int i = len - 1;
+	// Step backward over any UTF-8 continuation bytes
+	while (i > 0 && ((unsigned char)text[i] & 0xC0) == 0x80) {
+		i--;
+	}
+	text[i] = '\0';
 }
 
 void InputManager::enable_repeating_clicks(bool enable) {

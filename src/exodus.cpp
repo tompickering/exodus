@@ -13,6 +13,7 @@ const ExodusVersion EXODUS_VERSION = 3; //JK: Load Update: Incremented version t
 #include "input/input.h"
 #include "save/save.h"
 #include "achievements/achievements.h"
+#include "util/str.h" // JK: Feature Localiser
 
 #include "state/exodus_state.h"
 #include "state/ephemeral_state.h"
@@ -196,6 +197,7 @@ int Exodus::run(int argc, char** argv) {
     draw_manager.draw_init_image();
     draw_manager.load_resources();
     audio_manager.load_resources();
+	loc_text.load_strings(lang_en); 				// JK: Feature Localiser
 
     GameModeSelect mode_gamemodeselect;
     Intro mode_intro;

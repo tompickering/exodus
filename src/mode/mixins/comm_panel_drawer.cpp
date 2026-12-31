@@ -500,7 +500,7 @@ void CommPanelDrawer::comm_set_img_caption_lower(const char* text, ...) {
     va_end(args);
 
     if (n > 0) {
-        capitalise(comm_img_caption_lower, min(n, COMM_MAX_TEXT));
+        capitalise(comm_img_caption_lower, COMM_MAX_TEXT); // JK: Feature Localiser: This way it works with new capitalise() version
     }
 }
 
@@ -1396,17 +1396,17 @@ void CommPanelDrawer::comm_send(CommSend input) {
             draw_manager.fill(
                 id_comm_input_frame,
                 {COMM_RCOL_X + 4, comm_text_y(2) - 2 - BORDER,
-                 220 + 2*BORDER, 26 + 2*BORDER},
+                 130 + 2*BORDER, 26 + 2*BORDER},                 // JK: Feature Localiser: Adjusted to fit real text length
                 COL_BORDERS);
             draw_manager.fill(
                 FILL_3D_In_Hollow,
                 {COMM_RCOL_X + 4, comm_text_y(2) - 2 - BORDER,
-                 220 + 2*BORDER, 26 + 2*BORDER},
+                 130 + 2*BORDER, 26 + 2*BORDER},                 // JK: Feature Localiser: Adjusted to fit real text length
                 COL_BORDERS);
             draw_manager.fill(
                 id_comm_input_box,
                 {COMM_RCOL_X + 4 + BORDER, comm_text_y(2) - 2,
-                 220, 26},
+                 130, 26},                                       // JK: Feature Localiser: Adjusted to fit real text length
                 {0, 0, 0});
 
             comm_recv(DIA_R_SettleNamePlanet);
